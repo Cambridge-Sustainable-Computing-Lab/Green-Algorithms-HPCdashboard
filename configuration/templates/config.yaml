@@ -71,6 +71,10 @@ input_log_file_path: "<input_logs_path>"
 # If using a Docker container, this must be set to True to avoid deletion/recreation of the database every time the Container starts.
 skip_db_overwrite: False 
 
+# Set to 'check_installation: True' to enable installation checks after the installation script has run.
+# This will check if the database and Grafana dashboard have been setup correctly. 
+check_installation: True
+
 
 ## ----- DEBUG CONFIG -----
 # These configurations are used for code debugging or test runs

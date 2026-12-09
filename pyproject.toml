@@ -20,6 +20,7 @@ dependencies = [
     "maskpass==0.3.7",
     "psycopg-binary==3.2.10",
     "tqdm>=4.67.3,<5.0.0",
+    "pytest==8.4.1",
     "ga-core @ git+https://github.com/Cambridge-Sustainable-Computing-Lab/Green-Algorithms-core.git@v0.2.2"
 ]
 
@@ -27,6 +28,13 @@ dependencies = [
 pytest = "8.4.1"
 flake8 = "^7.3.0"
 pytest-cov = "^7.1.0"
+
+[tool.pytest.ini_options]
+addopts = "-m 'not integration and not acceptance'"
+markers = [
+    "integration: requires external services such as PostgreSQL or Grafana",
+    "acceptance: end-to-end installation checks requiring an isolated environment",
+]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

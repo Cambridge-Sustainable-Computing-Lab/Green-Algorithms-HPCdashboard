@@ -14,11 +14,13 @@
 
 
 import argparse
-import maskpass  # to hide the passwords
+import os
 import subprocess
 import sys
-import os
 from collections import OrderedDict
+
+import maskpass  # to hide the passwords
+
 from ga_dashboard.ga_config import GAConfig
 
 
@@ -62,6 +64,12 @@ class GADashboardInstall:
                 "arg_list": ["name", "url", "admin_login", "admin_password", "db_name", "db_user", "db_password", \
                             "db_host", "db_port", "pg_version", \
                             "dashboard_folder_name", "input_dir", "dashboard_users_file", "debug"]
+            },
+            "check_installation.py": {
+                "path": os.path.join("scripts", "check_installation.py"),
+                "title": "Verify installation",
+                "arg_list": ["db_name", "db_password", "db_user", "db_host", "db_port", "dashboard_users_file", \
+                             "admin_login", "admin_password", "url", "name", "dashboard_folder_name", "input_dir"],
             }
         })
 
@@ -92,7 +100,10 @@ class GADashboardInstall:
         '''
         commander = "python"
         script_client_vars = self.scripts[client]
-        path = os.path.join("scripts", "internal", script_client_vars['dir'], client)
+        if "path" in script_client_vars:
+            path = script_client_vars["path"]
+        else:
+            path = os.path.join("scripts", "internal", script_client_vars["dir"], client)
         components = [commander, path]
 
         for item in script_client_vars['arg_list']:
@@ -182,12 +193,15 @@ class GADashboardInstall:
         for script in scripts_list:
             print(f'\n\n##### Script {scripts_count}/{scripts_count_total} - {self.scripts[script]["title"]} #####')
             scripts_count += 1
+            if  script == "check_installation.py" and not self.ga_config_values.get("check_installation", False):
+                print('Skipping installation verification because `check_installation` is False!\n\n')
+                continue
             command_components = self.get_command_components(script)
             if ( command_components is None ):
                 print("Error in components")
             else:
                 command_components = [str(x) for x in command_components]
-                subprocess.run(command_components)
+                subprocess.run(command_components, check=False)
 
 
 # e.g. python scripts/install_GAdashboard.py --config my_config.yaml
