@@ -193,16 +193,15 @@ class GADashboardInstall:
         for script in scripts_list:
             print(f'\n\n##### Script {scripts_count}/{scripts_count_total} - {self.scripts[script]["title"]} #####')
             scripts_count += 1
+            if  script == "check_installation.py" and not self.ga_config_values.get("check_installation", False):
+                print('Skipping installation verification because `check_installation` is False!\n\n')
+                continue
             command_components = self.get_command_components(script)
             if ( command_components is None ):
                 print("Error in components")
             else:
                 command_components = [str(x) for x in command_components]
-                if  script == "check_installation.py":
-                    if self.ga_config_values.get("check_installation", False):
-                        subprocess.run(command_components, check=False)
-                else:
-                    subprocess.run(command_components, check=False)
+                subprocess.run(command_components, check=False)
 
 
 # e.g. python scripts/install_GAdashboard.py --config my_config.yaml
