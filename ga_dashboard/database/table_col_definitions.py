@@ -16,4 +16,4 @@ GA_DATA_AGGREGATE_COLUMNS = [
 
 GA_USER_COLUMNS = ['user_name', 'uid', 'name', 'group_name', 'department', 'updated']
 
-CARBON_INTENSITY_DATA_COLUMNS = ['ci_date', 'ci_day_avg', 'source']
+CARBON_INTENSITY_DATA_COLUMNS = ['ci_date', 'ci_day_avg', 'source', 'updated']
