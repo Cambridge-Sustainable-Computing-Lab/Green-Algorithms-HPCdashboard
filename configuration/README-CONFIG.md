@@ -32,7 +32,12 @@ There are two ways to provide data to the GA Dashboard - either directly via the
 > [!NOTE]
 > A valid path to a job logs file must be provided through `input_log_file_path` when using `input_mode: "file"` in `config.yaml`
 
-If you want to use a pre-extracted job logs file, use the [`run_sacct_only.py`](../scripts/slurm/run_sacct_only.py) script for SLURM clusters to generate and save one. You can run this script separately on the HPC cluster to generate the required file.
+If you want to use a pre-extracted job logs file, use the [`run_sacct_only.py`](../scripts/slurm/run_sacct_only.py) script for SLURM clusters to generate and save one. You can run this script separately on the HPC cluster to generate the required file. Batching is disabled by default, so sacct is queried once for the full date range. Set `--batch-size` (or `--batch_size`) to enable batching and choose the number of calendar days per request. Results from all batches are combined into the single output file. Note that if a batch fails, the file may contain only partial results.
+
+For example: (Batch size is 30 days)
+```sh
+python scripts/slurm/run_sacct_only.py --startDay 2024-01-01 --endDay 2024-12-31 --outFile slurm-logs-2024-01-01-to-2024-12-31.txt --batch-size 30
+```
 
 #### - **What is `skip_db_overwrite` for?**
 By default (`False`), the installation script drops and recreates the database each time it runs. Set this to `True` if the database already exists and is correctly configured, and you just need to re-run the install script without losing existing data. **If you're running the Dashboard in a Docker container, this must be set to `True`**, otherwise the database will be deleted and recreated every time the container restarts.
