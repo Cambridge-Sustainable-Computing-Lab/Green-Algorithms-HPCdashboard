@@ -55,14 +55,10 @@ The system has three components:
 ### Contents
 * [Prerequisites](#prerequisites)
   * [1. Python environment (Miniforge)](#1-python-environment-miniforge)
-  * [2. Install python packages and dependencies](#2-install-python-packages-and-dependencies)
+  * [2. Install Python packages and dependencies](#2-install-python-packages-and-dependencies)
   * [3. PostgreSQL Database server](#3-postgresql-database-server)
   * [4. Grafana Dashboard Server](#4-grafana)
 * [Configuration files](#configuration-files)
-  * [1. Scripts configuration file](#1-scripts-configuration-file-configyaml)
-  * [2. Cluster information file](#2-cluster-information-file-cluster_infoyaml)
-  * [3. Fixed parameters file](#3-fixed-parameters-file-fixed_parametersyaml)
-  * [4. Dashboard users file](#4-dashboard-users-file-user_listcsv)
 * [Install Green Algorithms dashboard](#install-green-algorithms-dashboard)
 * [HPC usage data collection](#hpc-usage-data-collection)
   * [First run (historical data)](#first-run-historical-data)
@@ -71,6 +67,7 @@ The system has three components:
   * [Run Grafana server](#run-grafana-server)
   * [Logging in to Grafana](#logging-in-to-grafana)
 * [Getting help](#getting-help)
+* [About us](#about-us)
 * [Licence](#licence)
 
 
@@ -101,7 +98,7 @@ This environment is where you will install the `ga_dashboard` package and its de
 For more information about `conda` and its [list of commands](https://docs.conda.io/projects/conda/en/latest/user-guide/cheatsheet.html), please go to the [conda documentation website](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html).
 
 
-### 2. Download the latest release and install python packages and dependencies
+### 2. Install Python packages and dependencies
 Download the source code from the [latest release](https://github.com/Cambridge-Sustainable-Computing-Lab/Green-Algorithms-HPCdashboard/releases) and extract it.
 Install the `ga_dashboard` python package and dependencies using poetry in your conda environment.
 
@@ -160,7 +157,7 @@ Before running the dashboard, you will need to prepare three configuration files
 Templates and examples for all of them are provided in the `configuration/templates/` and `configuration/examples/` directories respectively.
 
 ---
-## Install the Green Algorithms dashboard
+## Install Green Algorithms dashboard
 
 After the creation of your configuration files (cf. [Configuration files](#configuration-files)), you can run the script below to:
 * Create an empty PostgreSQL database.
