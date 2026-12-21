@@ -157,7 +157,7 @@ Before running the dashboard, you will need to prepare three configuration files
 Templates and examples for all of them are provided in the `configuration/templates/` and `configuration/examples/` directories respectively.
 
 ---
-## Install Green Algorithms dashboard
+## Install the Green Algorithms dashboard
 
 After the creation of your configuration files (cf. [Configuration files](#configuration-files)), you can run the script below to:
 * Create an empty PostgreSQL database.
