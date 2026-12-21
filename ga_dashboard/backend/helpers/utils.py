@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import argparse
 import datetime
 import logging
 import os
@@ -24,6 +25,24 @@ def parse_string_to_number(s:str) -> int | float | str:
             return float(s)
         except ValueError:
             return s
+
+def parse_day(value):
+    try:
+        day = datetime.datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError as e:
+        raise argparse.ArgumentTypeError("Dates must use YYYY-MM-DD format.") from e
+    if day.isoformat() != value:
+        raise argparse.ArgumentTypeError("Dates must use YYYY-MM-DD format.")
+    return day
+
+def positive_int(value, message="Batch size"):
+    try:
+        batch_size = int(value)
+    except ValueError as e:
+        raise argparse.ArgumentTypeError(f"{message} must be a positive integer.") from e
+    if batch_size <= 0:
+        raise argparse.ArgumentTypeError(f"{message} must be a positive integer.")
+    return batch_size
         
 def generate_batches_by_dates(start: str | datetime.date, end: str | datetime.date, batch_size: int = 30) -> list:
     """

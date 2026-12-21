@@ -16,12 +16,8 @@ jobs:
   build:
     strategy:
       matrix:
-        include:
-          - python-version: "3.9"
-            os: ubuntu-24.04
-          - python-version: "3.14"
-            os: ubuntu-latest
-    runs-on: ${{ matrix.os }}
+        python-version: ["3.10", "3.14"]
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
 
