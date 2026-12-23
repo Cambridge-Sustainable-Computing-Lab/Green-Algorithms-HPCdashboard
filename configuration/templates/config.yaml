@@ -63,8 +63,8 @@ url: "<url:port>"
 # Available input modes - sacct | file
 input_mode: "<sacct or file>"
 
-# If input_mode = 'file', specify the file path to the input logs
-input_log_file_path: "<input_logs_path>"
+# If input_mode = 'file', specify the directory path to the input logs
+input_log_files_directory: "<path to directory with input log files>"
 
 # Set 'skip_db_overwrite: True' to stop overwriting the Database (if found) during Dashboard installation.
 # This is for cases when the database exists and is already configured (i.e. contains the appropriate tables and user information), but the installation script needs to be run again for some reason.

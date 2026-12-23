@@ -29,7 +29,7 @@ class GAConfig:
 
     # Optional parameters
     extra_attr = {
-        'input_log_file_path': { 'expected_type': 'path' },
+        'input_log_files_directory': { 'expected_type': 'path' },
         'skip_db_overwrite': { 'expected_type': 'boolean'},
         
         # Debug only
@@ -38,7 +38,7 @@ class GAConfig:
     }
 
     dependent_attr = [
-        {'attr': 'input_mode', 'value': 'file', 'requires': 'input_log_file_path'},
+        {'attr': 'input_mode', 'value': 'file', 'requires': 'input_log_files_directory'},
     ]
 
     # Add here the list of parameters that cannot be used together
@@ -146,10 +146,17 @@ class GAConfig:
         for extra_conf_param in self.extra_attr.keys():
             if extra_conf_param in self.config_values.keys():
 
-                # Special case: input_log_file_path is optional - if it's present but empty, treat it as "not set" and skip validation
-                if extra_conf_param == 'input_log_file_path':
+                # Special case: input_log_files_directory is optional - if it's present but empty, treat it as "not set" and skip validation
+                if extra_conf_param == 'input_log_files_directory':
                     value = self.config_values[extra_conf_param]
                     if value is None or (isinstance(value, str) and value.strip() == ''):
+                        continue
+                    if not isinstance(value, str) or not os.path.isdir(value):
+                        invalid_items[extra_conf_param] = {
+                            'type': type(value),
+                            'expected_type': 'valid directory path',
+                            'value': value
+                        }
                         continue
 
                 expected_type = self.extra_attr[extra_conf_param]['expected_type']
